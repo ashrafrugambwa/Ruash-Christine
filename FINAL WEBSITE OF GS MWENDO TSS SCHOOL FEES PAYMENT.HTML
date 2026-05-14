@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GS Mwendo TSS Payment System</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(135deg, #0a3d62, #1e90ff);
+    color: white;
+}
+
+/* TOP CORNER LOGO (NEW - TEACHER REQUIREMENT) */
+.top-logo {
+    position: absolute;
+    top: 15px;
+    left: 20px;
+}
+
+.top-logo img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 2px solid gold;
+    background: white;
+}
+
+/* YOUR ORIGINAL DESIGN */
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.box {
+    width: 500px;
+    background: rgba(0,0,0,0.6);
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+/* LOGO INSIDE BOX */
+.logo {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+.btn {
+    margin-top: 15px;
+    padding: 12px 25px;
+    background: gold;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    border-radius: 8px;
+    border: none;
+}
+
+#payment, #success {
+    display: none;
+}
+
+.success {
+    font-size: 28px;
+    color: lightgreen;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔥 NEW TOP LOGO (REQUIRED BY TEACHER) -->
+<div class="top-logo">
+    <img src="school logo.png" alt="School Logo">
+</div>
+
+<!-- ================= HOME ================= -->
+<div id="home" class="container">
+    <div class="box">
+
+        <!-- YOUR ORIGINAL LOGO -->
+        <img src="gsmwendo tss.png" class="logo" alt="School Logo">
+
+        <h1>GS MWENDO TSS</h1>
+        <h2>School Fees Payment System</h2>
+
+        <p>Easy and flexible payment system for students.</p>
+
+        <button class="btn" onclick="goPayment()">Continue</button>
+    </div>
+</div>
+
+<!-- ================= PAYMENT ================= -->
+<div id="payment" class="container">
+    <div class="box">
+
+        <h2>Payment Form</h2>
+
+        <input type="text" placeholder="Student Name">
+        <input type="text" placeholder="Student ID (optional)">
+
+        <select>
+            <option>Nursery</option>
+            <option>Primary</option>
+            <option>Secondary</option>
+            <option>TVET</option>
+        </select>
+
+        <input type="number" placeholder="Amount (RWF)">
+
+        <select>
+            <option>Airtel</option>
+            <option>MTN</option>
+            <option>Bank Transfer</option>
+        </select>
+
+        <input type="text" placeholder="Phone Number">
+
+        <button class="btn" onclick="payNow()">Pay Now</button>
+
+        <br><br>
+        <a href="mailto:groupscolairemwendo@gmail.com" style="color:gold;">
+            Feedback: groupscolairemwendo@gmail.com
+        </a>
+
+        <br><br>
+        <button class="btn" onclick="goHome()">Back</button>
+    </div>
+</div>
+
+<!-- ================= SUCCESS ================= -->
+<div id="success" class="container">
+    <div class="box">
+
+        <h1 class="success">Successfully Paid 🎉</h1>
+        <p>Your payment has been received successfully.</p>
+
+        <button class="btn" onclick="goHome()">Back to Home</button>
+    </div>
+</div>
+
+<script>
+function goPayment() {
+    document.getElementById("home").style.display = "none";
+    document.getElementById("payment").style.display = "flex";
+    document.getElementById("success").style.display = "none";
+}
+
+function payNow() {
+    document.getElementById("payment").style.display = "none";
+    document.getElementById("success").style.display = "flex";
+}
+
+function goHome() {
+    document.getElementById("home").style.display = "flex";
+    document.getElementById("payment").style.display = "none";
+    document.getElementById("success").style.display = "none";
+}
+</script>
+
+</body>
+</html>
